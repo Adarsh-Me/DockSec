@@ -16,6 +16,24 @@ All notable changes to DockSec are documented in this file.
   as `--provider` and the comma-separated `--format`, files and subcommands. See
   the CLI reference for how to install it. (#290)
 
+- **A new exploit chain, `chain-shared-volume-escalation`, detects escalation
+  through a shared volume.** It fires when an internet-facing service mounts a
+  volume writable and a service that is not exposed mounts the same named volume
+  or host path. The chain is HIGH when the second service runs as root and
+  mounts the volume writable, and CRITICAL when the second service is privileged
+  or mounts the Docker socket, even with a read-only mount. See the exploit
+  chains page for details and known limitations. (#331)
+
+### Fixed
+
+- **The exploit chains documentation page was corrected and completed.** The
+  page on the documentation site now lists all four chains, uses the two-service
+  lateral-movement example with the correct rule severities, and includes real
+  output from `examples/compose/docker-compose-insecure.yml`. The duplicate
+  `docs/exploit-chains.md` was removed. (#329)
+
+## 2026.12.26
+
 ### Removed
 
 - **The deprecated `--skip-ai-scoring` flag and its `skip_ai_scoring` config key
